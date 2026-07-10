@@ -7,8 +7,8 @@ import {
   Image,
   Link as LinkIcon,
   Music,
+  TvMinimalPlay,
   X,
-  Youtube,
 } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { getMediaType } from '@/lib/media-utils';
@@ -22,7 +22,7 @@ interface LinkHistoryProps {
 }
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
-  Youtube,
+  Youtube: TvMinimalPlay,
   Music,
   FileText,
   Image,

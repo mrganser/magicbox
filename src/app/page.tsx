@@ -6,8 +6,8 @@ import {
   Music,
   Play,
   Sparkles,
+  TvMinimalPlay,
   Users,
-  Youtube,
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -211,7 +211,11 @@ export default function HomePage() {
         </div>
 
         <div className="flex flex-wrap justify-center gap-10 md:gap-16">
-          <MediaTypeIcon icon={Youtube} label="YouTube" color="bg-red-500/50" />
+          <MediaTypeIcon
+            icon={TvMinimalPlay}
+            label="YouTube"
+            color="bg-red-500/50"
+          />
           <MediaTypeIcon icon={Music} label="Spotify" color="bg-green-500/50" />
           <MediaTypeIcon
             icon={ImageIcon}

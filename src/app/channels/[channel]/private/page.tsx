@@ -1,6 +1,6 @@
-import type { SharedLink } from '@/types/link';
 import { ChannelView } from '@/components/channel/channel-view';
 import { prisma } from '@/lib/prisma';
+import type { SharedLink } from '@/types/link';
 
 export const dynamic = 'force-dynamic';
 
