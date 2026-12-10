@@ -39,11 +39,13 @@ https://themagicbox.onrender.com/
 1. Clone the repository
 
 2. Install dependencies:
+
    ```bash
    npm install
    ```
 
 3. Set up your environment variables:
+
    ```bash
    cp .env.example .env
    ```
@@ -54,11 +56,13 @@ https://themagicbox.onrender.com/
    - `RECAPTCHA_SECRET_KEY` - reCAPTCHA secret key (optional)
 
 4. Set up the database:
+
    ```bash
    npx prisma db push
    ```
 
 5. Start the development server:
+
    ```bash
    npm run dev
    ```

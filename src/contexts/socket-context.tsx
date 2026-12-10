@@ -45,6 +45,8 @@ export function SocketProvider({ children }: { children: ReactNode }) {
 
     socket.on('connect', handleConnect);
     socket.on('disconnect', handleDisconnect);
+    // StrictMode's dev remount runs the cleanup below first, which disconnects for good
+    socket.connect();
 
     return () => {
       socket.off('connect', handleConnect);
