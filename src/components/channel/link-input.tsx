@@ -19,34 +19,39 @@ export function LinkInput({ onShare }: LinkInputProps) {
   const [isDisabled, setIsDisabled] = useState(false);
   const [feedback, setFeedback] = useState<'success' | 'error' | null>(null);
 
-  const handleShare = useCallback(() => {
-    if (!link.trim()) return;
+  const handleShare = useCallback(
+    (text: string) => {
+      if (!text.trim()) return;
 
-    const success = onShare(link);
+      const success = onShare(text);
 
-    setFeedback(success ? 'success' : 'error');
-    setIsDisabled(true);
+      setFeedback(success ? 'success' : 'error');
+      setIsDisabled(true);
 
-    if (success) {
-      setLink('');
-    }
+      if (success) {
+        setLink('');
+      }
 
-    setTimeout(() => {
-      setFeedback(null);
-      setIsDisabled(false);
-    }, 3000);
-  }, [link, onShare]);
+      setTimeout(() => {
+        setFeedback(null);
+        setIsDisabled(false);
+      }, 3000);
+    },
+    [onShare],
+  );
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
-      handleShare();
+      handleShare(link);
     }
   };
 
   const handlePaste = (e: ClipboardEvent<HTMLInputElement>) => {
     const pastedText = e.clipboardData.getData('text');
     if (isValidMediaLink(pastedText)) {
-      setTimeout(handleShare, 100);
+      // Share the pasted text itself; `link` state is stale until re-render.
+      e.preventDefault();
+      handleShare(pastedText);
     }
   };
 
@@ -81,7 +86,7 @@ export function LinkInput({ onShare }: LinkInputProps) {
 
         <button
           type="button"
-          onClick={handleShare}
+          onClick={() => handleShare(link)}
           disabled={isDisabled || !link.trim()}
           className={cn(
             'px-5 py-3 rounded-xl font-medium transition-all duration-300 flex items-center gap-2',
