@@ -105,6 +105,19 @@ describe('media-utils', () => {
       );
     });
 
+    it('keeps the video ID of a pasted embed URL', () => {
+      const embed = 'https://www.youtube.com/embed/YXZH-eBtmqQ?enablejsapi=1';
+      expect(convertToEmbedUrl(embed)).toBe(embed);
+    });
+
+    it('takes v= even when other params come first', () => {
+      expect(
+        convertToEmbedUrl(
+          'https://www.youtube.com/watch?feature=share&v=dQw4w9WgXcQ&t=42',
+        ),
+      ).toBe('https://www.youtube.com/embed/dQw4w9WgXcQ?enablejsapi=1');
+    });
+
     it('converts YouTube short URLs to embed URLs', () => {
       const result = convertToEmbedUrl('https://youtu.be/dQw4w9WgXcQ');
       expect(result).toBe(

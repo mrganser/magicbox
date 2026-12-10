@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { LinkHistory } from '@/components/channel/link-history';
 import type { SharedLink } from '@/types/link';
@@ -175,5 +175,26 @@ describe('LinkHistory', () => {
     expect(listItems[0]).toHaveTextContent('09:00');
     expect(listItems[1]).toHaveTextContent('10:00');
     expect(listItems[2]).toHaveTextContent('11:00');
+  });
+
+  it('copies the link without selecting it', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.assign(navigator, { clipboard: { writeText } });
+    const onLinkClick = vi.fn();
+    const link = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
+
+    render(
+      <LinkHistory
+        links={[createMockLink({ id: '1', link })]}
+        currentLink={null}
+        onLinkClick={onLinkClick}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /copy link/i }));
+
+    expect(writeText).toHaveBeenCalledWith(link);
+    expect(onLinkClick).not.toHaveBeenCalled();
+    await waitFor(() => expect(writeText).toHaveBeenCalledTimes(1));
   });
 });

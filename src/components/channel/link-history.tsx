@@ -2,6 +2,8 @@
 
 import { format } from 'date-fns';
 import {
+  Check,
+  Copy,
   FileText,
   Film,
   Image,
@@ -10,6 +12,7 @@ import {
   TvMinimalPlay,
   X,
 } from 'lucide-react';
+import { useState } from 'react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { getMediaType } from '@/lib/media-utils';
 import { cn } from '@/lib/utils';
@@ -45,6 +48,18 @@ export function LinkHistory({
   currentLink,
   onLinkClick,
 }: LinkHistoryProps) {
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  const copyLink = async (item: SharedLink) => {
+    try {
+      await navigator.clipboard.writeText(item.link);
+      setCopiedId(item.id);
+      setTimeout(() => setCopiedId(null), 2000);
+    } catch {
+      // Clipboard needs a secure context and permission; nothing useful to do
+    }
+  };
+
   if (links.length === 0) {
     return (
       <div className="flex-1 flex items-center justify-center p-6 text-center">
@@ -111,6 +126,23 @@ export function LinkHistory({
                     {format(new Date(item.createdAt), 'MMM d, HH:mm')}
                   </p>
                 </div>
+                <button
+                  type="button"
+                  aria-label="Copy link"
+                  title="Copy link"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    copyLink(item);
+                  }}
+                  onKeyDown={(e) => e.stopPropagation()}
+                  className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-stone-500 hover:text-teal-300 hover:bg-white/5 transition-colors"
+                >
+                  {copiedId === item.id ? (
+                    <Check className="w-4 h-4 text-teal-400" />
+                  ) : (
+                    <Copy className="w-4 h-4" />
+                  )}
+                </button>
               </div>
             </li>
           );
